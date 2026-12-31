@@ -37,6 +37,14 @@
 
 ---
 
+## 📘 AI 学习指南（从入门到精通）
+
+一份 15 章的中文指南，覆盖算法对比、Transformer、大模型训练与推理、RAG、Agent、MCP 和面试题。
+
+**[🌐 在线阅读](./ai-guide/README.md)** · **[📥 下载 PDF](./ai-guide/AI-Study-Guide-CN.pdf)** · [面试 42 题](./ai-guide/13-interview-qa.md) · [手写代码](./ai-guide/14-coding-system-design.md)
+
+---
+
 ## 🗺️ 学习路线图
 
 ```
@@ -134,6 +142,8 @@ ML-STUDY/
 ├── 📁 phase4-deep-learning/        ← 同上结构
 ├── 📁 phase5-specialization/       ← 同上结构
 ├── 📁 phase6-mlops/                ← 同上结构
+│
+├── 📁 ai-guide/                    ← AI 学习指南（15 章 + PDF）
 │
 └── 📁 projects/
     └── 📄 README.md                ← 4个里程碑项目指南
