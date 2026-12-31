@@ -69,8 +69,8 @@ pip install scikit-learn xgboost lightgbm optuna shap
 # 深度学习（CPU）
 pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
 
-# 深度学习（CUDA 11.8）
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+# 深度学习（NVIDIA GPU）：CUDA 版本会更新，以官网生成的命令为准
+# https://pytorch.org/get-started/locally/
 
 # NLP
 pip install transformers datasets tokenizers accelerate peft
@@ -124,7 +124,7 @@ pip install mlflow wandb dvc evidently fastapi uvicorn
 |------|------|
 | Kaggle | https://www.kaggle.com |
 | HuggingFace Hub | https://huggingface.co |
-| Papers With Code | https://paperswithcode.com |
+| Hugging Face Papers（Papers With Code 已于 2025 年 7 月关停）| https://huggingface.co/papers/trending |
 | arXiv | https://arxiv.org |
 
 ---

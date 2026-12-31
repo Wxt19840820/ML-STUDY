@@ -113,6 +113,7 @@
 | Day 212 | HuggingFace 入门 | HuggingFace NLP Course Ch2 |
 | Day 213 | 微调 BERT 文本分类 | HuggingFace NLP Course Ch3 |
 | Day 215 | LoRA 微调 | https://huggingface.co/docs/peft |
+| Day 218–224 | Flash Attention、RoPE、GQA、MoE | [现代 Transformer 补充](./phase4-transformer-supplement.md) |
 
 ### Week 33–34 · 生成模型
 | 天 | 任务 | 资源 |

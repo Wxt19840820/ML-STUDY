@@ -1,10 +1,10 @@
 # Phase 6 补充 · 大模型推理服务化
 
-> 追加到 `phase6-mlops/README.md` 的 Week 46–47 模型服务章节
+> [Phase 6 学习计划](./README.md)的补充，安排在 Week 46–48 主计划空出的日子
 
 ---
 
-## Week 47 补充（Day 328–336）· LLM 推理框架
+## Week 46–48 补充（Day 322–336）· LLM 推理框架
 
 ### 为什么专门学 LLM 服务化？
 
@@ -21,7 +21,7 @@
 
 ---
 
-### Day 328 · vLLM：生产部署首选
+### Day 322 · vLLM：生产部署首选
 
 **vLLM 核心创新：PagedAttention**
 
@@ -68,9 +68,11 @@ print(response.choices[0].message.content)
 
 ---
 
-### Day 329 · TGI（Text Generation Inference）
+### Day 324 · TGI（Text Generation Inference）
 
-**HuggingFace 出品的推理框架**，生产级，支持所有 HF Hub 上的模型。
+> ⚠️ TGI 自 2025 年 12 月起只做维护，仓库已于 2026 年 3 月归档。官方建议新项目使用 vLLM 或 SGLang，这一节了解思路即可。
+
+**HuggingFace 出品的推理框架**，生产级，支持 HF Hub 上的主流模型。
 
 **特点**：
 - 原生支持 HuggingFace Hub 模型（直接用模型 ID）
@@ -106,7 +108,7 @@ for token in response:
 
 ---
 
-### Day 330 · Ollama：本地部署最简方案
+### Day 326 · Ollama：本地部署最简方案
 
 **最适合学习和本地测试**，无需 GPU（CPU 也能跑小模型）：
 
@@ -130,7 +132,7 @@ print(response['message']['content'])
 
 ---
 
-### Day 331 · 推理性能指标
+### Day 328 · 推理性能指标
 
 面试必考，要能清晰定义：
 
@@ -152,7 +154,7 @@ print(response['message']['content'])
 
 ---
 
-### Day 332 · Continuous Batching（连续批处理）
+### Day 329 · Continuous Batching（连续批处理）
 
 **传统 Static Batching 问题**：
 一批请求里最短的生成了 10 个 token，最长的要生成 200 个。

@@ -62,6 +62,7 @@
 | Day 323 | 模型量化（INT8）| https://pytorch.org/docs/stable/quantization.html | 2h |
 | Day 325 | 知识蒸馏 | https://arxiv.org/abs/1503.02531 | 2h |
 | Day 327 | locust 压力测试 | https://locust.io | 1.5h |
+| Day 322–336 的空档 | 大模型推理：vLLM、连续批处理、投机采样 | [推理服务化补充](./phase6-llm-serving-supplement.md) | — |
 
 ### Week 48–49 · Docker & 云部署
 | 天 | 任务 | 资源 | 时间 |

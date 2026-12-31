@@ -1,6 +1,6 @@
 # Phase 4 补充 · 现代 Transformer 技术
 
-> 追加到 `phase4-deep-learning/README.md` 的 Transformer 章节末尾
+> [Phase 4 学习计划](./README.md)的补充，对应 Day 218–224
 
 ---
 
@@ -36,8 +36,10 @@ Flash Attention 利用 GPU 的 SRAM（快速片上内存），分块计算 softm
 
 **代码（一行就够）**：
 ```python
-# PyTorch 2.0+ 自动使用 Flash Attention
-with torch.backends.cuda.sdp_kernel(enable_flash=True):
+# 硬件支持时自动选用 Flash Attention；下面的写法用于强制指定
+from torch.nn.attention import SDPBackend, sdpa_kernel
+
+with sdpa_kernel(SDPBackend.FLASH_ATTENTION):
     out = F.scaled_dot_product_attention(q, k, v, is_causal=True)
 ```
 
@@ -71,7 +73,7 @@ with torch.backends.cuda.sdp_kernel(enable_flash=True):
 KV Cache 把历史的 K、V 缓存起来，每步只计算新 token 的 Q，大幅提升推理速度。
 
 **问题**：序列越长 + batch 越大，KV Cache 越占显存。
-LLaMA-2 7B，batch=1，序列长 2K：KV Cache ≈ 1.2 GB；batch=32 就是 38 GB。
+LLaMA-2 7B，batch=1，序列长 2K：KV Cache ≈ 1 GB（FP16）；batch=32 就是约 32 GB。
 
 **GQA（Grouped Query Attention）解决方案**：
 - MHA（多头注意力）：每个头有独立的 K、V
@@ -119,7 +121,7 @@ model = AutoModelForCausalLM.from_pretrained(
 from transformers import DynamicCache
 past_key_values = DynamicCache()
 outputs = model(input_ids, past_key_values=past_key_values, use_cache=True)
-print(f"KV Cache 大小: {sum(k.nbytes + v.nbytes for k,v in past_key_values.key_value_pairs) / 1e6:.1f} MB")
+print(f"KV Cache 大小: {sum(l.keys.nbytes + l.values.nbytes for l in past_key_values.layers) / 1e6:.1f} MB")
 
 # 使用 GQA 模型（LLaMA-3 自动使用）
 from transformers import AutoConfig

@@ -21,18 +21,13 @@ shap>=0.42.0
 imbalanced-learn>=0.11.0
 category-encoders>=2.6.0
 
-# ---------- 深度学习（CPU版，无GPU时）----------
-# 有 NVIDIA GPU 请删掉这行，用下面的 CUDA 版本
-torch>=2.0.0
-torchvision>=0.15.0
-torchaudio>=2.0.0
-
-# ---------- 深度学习（CUDA 11.8，有GPU时）----------
-# 取消注释下面三行，注释掉上面三行
-# torch>=2.0.0+cu118
-# torchvision>=0.15.0+cu118
-# torchaudio>=2.0.0+cu118
-# --extra-index-url https://download.pytorch.org/whl/cu118
+# ---------- 深度学习 ----------
+# 需要指定 CPU 或某个 CUDA 版本时，先按 https://pytorch.org/get-started/locally/
+# 给出的命令安装 torch，再运行 pip install -r requirements.txt，例如仅 CPU：
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+torch>=2.4.0
+torchvision>=0.19.0
+torchaudio>=2.4.0
 
 # ---------- NLP & 大模型 ----------
 transformers>=4.35.0

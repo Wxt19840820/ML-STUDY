@@ -5,20 +5,32 @@
 <br/>
 
 [![Phase](https://img.shields.io/badge/当前阶段-Phase_1_数学基础-6366f1?style=for-the-badge&logo=bookstack&logoColor=white)](./phase1-math/README.md)
-[![Days](https://img.shields.io/badge/计划天数-365天-06b6d4?style=for-the-badge&logo=googlecalendar&logoColor=white)](#)
+[![Days](https://img.shields.io/badge/学习周期-12个月-06b6d4?style=for-the-badge&logo=googlecalendar&logoColor=white)](#)
 [![Daily](https://img.shields.io/badge/每日投入-1.5~2小时-f59e0b?style=for-the-badge&logo=clockify&logoColor=white)](#)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](./LICENSE)
 [![Stars](https://img.shields.io/github/stars/Wxt19840820/ML-STUDY?style=for-the-badge&color=f59e0b)](https://github.com/Wxt19840820/ML-STUDY/stargazers)
 
 <br/>
 
-> 📌 **一份从数学基础到工程落地的 ML 自学计划** | 12个月 · 365天每日任务 · 全中文 · 资源100%免费
+> 📌 **一份从数学基础到工程落地的 ML 自学计划** | 12个月 · 分阶段学习计划 · 全中文 · 资源100%免费
 
 <br/>
 
 **[📖 开始学习](#-学习路线图) · [📚 资源汇总](./resources.md) · [🏗️ 实战项目](./projects/README.md) · [📓 每日记录](#-每日记录格式)**
 
 </div>
+
+---
+
+## 📘 从这里开始
+
+| 内容 | 说明 |
+|:-----|:-----|
+| **[AI 学习指南](./ai-guide/README.md)** · [PDF](./ai-guide/AI-Study-Guide-CN.pdf) | 15 章：算法对比、Transformer、大模型训练与推理、RAG、Agent、MCP |
+| **[从零实现大模型组件](./phase4-deep-learning/code/README.md)** | 注意力 + KV Cache、LoRA、Top-p、DPO、BPE，带自动测试 [![tests](https://github.com/Wxt19840820/ML-STUDY/actions/workflows/tests.yml/badge.svg)](https://github.com/Wxt19840820/ML-STUDY/actions/workflows/tests.yml) |
+| **面试题** | [分阶段基础题](./interview-questions.md)（数学到 MLOps）· [大模型与 Agent 42 题](./ai-guide/13-interview-qa.md) |
+| **[速查表](./cheatsheet.md)** | 公式、指标、训练循环、常用命令 |
+| **专题补充** | [现代 Transformer 技术](./phase4-deep-learning/phase4-transformer-supplement.md) · [大模型推理服务化](./phase6-mlops/phase6-llm-serving-supplement.md) |
 
 ---
 
@@ -33,15 +45,9 @@
 | 🎯 **Phase 5** | [方向专精 NLP/CV/RL](./phase5-specialization/README.md) | 第 37–44 周 | `░░░░░░░░░░` 0% | 🔒 未开始 |
 | 🚀 **Phase 6** | [工程化 & MLOps](./phase6-mlops/README.md) | 第 45–52 周 | `░░░░░░░░░░` 0% | 🔒 未开始 |
 
+> 🗓️ Phase 1–3 有逐日安排；Phase 4、6 列出关键日，空出的日子用于复习、补进度和做项目；Phase 5 按周安排。
+>
 > 💡 **使用说明**：每完成一个阶段，把进度条 `░` 改为 `█`，状态改为 `✅ 已完成`
-
----
-
-## 📘 AI 学习指南（从入门到精通）
-
-一份 15 章的中文指南，覆盖算法对比、Transformer、大模型训练与推理、RAG、Agent、MCP 和面试题。
-
-**[🌐 在线阅读](./ai-guide/README.md)** · **[📥 下载 PDF](./ai-guide/AI-Study-Guide-CN.pdf)** · [面试 42 题](./ai-guide/13-interview-qa.md) · [手写代码](./ai-guide/14-coding-system-design.md)
 
 ---
 
@@ -129,24 +135,25 @@ ML-STUDY/
 ├── 📄 .gitignore                   ← 忽略无用文件
 ├── 📄 LICENSE                      ← MIT 开源协议
 ├── 📄 resources.md                 ← 书单 · 课程 · 工具大全
-│
-├── 📁 phase1-math/
-│   ├── 📄 README.md                ← 详细每日计划（含资源链接）
-│   ├── 📓 daily-log.md             ← 每日学习记录
-│   └── 📁 code/                    ← 练习代码（每天提交！）
-│       ├── week1_linear_algebra.py
-│       └── week2_pca_svd.py
-│
-├── 📁 phase2-python/               ← 同上结构
-├── 📁 phase3-classical-ml/         ← 同上结构
-├── 📁 phase4-deep-learning/        ← 同上结构
-├── 📁 phase5-specialization/       ← 同上结构
-├── 📁 phase6-mlops/                ← 同上结构
+├── 📄 cheatsheet.md                ← 速查表
+├── 📄 interview-questions.md       ← 分阶段面试题
 │
 ├── 📁 ai-guide/                    ← AI 学习指南（15 章 + PDF）
 │
+├── 📁 phase1-math/
+│   ├── 📄 README.md                ← 学习计划（含资源链接）
+│   ├── 📓 daily-log.md             ← 每日学习记录
+│   └── 📁 code/                    ← 练习代码（待补充）
+│
+├── 📁 phase2-python/               ← 同上结构
+├── 📁 phase3-classical-ml/         ← 同上结构
+├── 📁 phase4-deep-learning/        ← 另有 Transformer 补充
+│   └── 📁 code/                    ← 从零实现大模型组件 + 测试
+├── 📁 phase5-specialization/       ← 同上结构（按周安排）
+├── 📁 phase6-mlops/                ← 另有大模型推理补充
+│
 └── 📁 projects/
-    └── 📄 README.md                ← 4个里程碑项目指南
+    └── 📄 README.md                ← 里程碑项目指南
 ```
 
 ---

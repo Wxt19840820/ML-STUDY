@@ -151,7 +151,10 @@ from pydantic import BaseModel
 import torch
 
 app = FastAPI()
-model = torch.load("model.pt")
+# 推荐只保存权重：torch.save(model.state_dict(), "model.pt")
+# PyTorch 2.6 起 torch.load 默认 weights_only=True，直接加载整个模型对象会报错
+model = MyModel()
+model.load_state_dict(torch.load("model.pt", map_location="cpu"))
 model.eval()
 
 class PredictRequest(BaseModel):
@@ -190,7 +193,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v4
+      - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: pip install -r requirements.txt
       - run: pytest tests/ -v
